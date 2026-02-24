@@ -1,0 +1,184 @@
+/* src/styles/dashboard.css */
+
+/* RACI Dashboard Styles */
+.raci-dashboard {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.raci-task-item {
+  transition: all 0.2s ease;
+  border-left: 4px solid transparent;
+}
+
+.raci-task-item:hover {
+  background-color: #f8f9fa;
+  transform: translateX(4px);
+}
+
+.raci-task-item.R {
+  border-left-color: #0d6efd;
+}
+
+.raci-task-item.A {
+  border-left-color: #198754;
+}
+
+.raci-task-item.C {
+  border-left-color: #f59e0b;
+}
+
+.raci-task-item.I {
+  border-left-color: #800080;
+}
+
+/* Status badges */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-in-progress {
+  background-color: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  border: 1px solid rgba(13, 110, 253, 0.2);
+}
+
+.status-completed {
+  background-color: rgba(25, 135, 84, 0.1);
+  color: #198754;
+  border: 1px solid rgba(25, 135, 84, 0.2);
+}
+
+.status-overdue {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+  border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+.status-on-hold {
+  background-color: rgba(253, 126, 20, 0.1);
+  color: #fd7e14;
+  border: 1px solid rgba(253, 126, 20, 0.2);
+}
+
+.status-not-started {
+  background-color: rgba(108, 117, 125, 0.1);
+  color: #6c757d;
+  border: 1px solid rgba(108, 117, 125, 0.2);
+}
+
+/* Dashboard card animations */
+.dashboard-card {
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card:hover {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Quick stats */
+.quick-stat {
+  text-align: center;
+  padding: 15px;
+  border-radius: 10px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.quick-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.quick-stat .icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  font-size: 1.5rem;
+}
+
+.quick-stat.primary .icon {
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+}
+
+.quick-stat.success .icon {
+  background: rgba(25, 135, 84, 0.1);
+  color: #198754;
+}
+
+.quick-stat.warning .icon {
+  background: rgba(253, 126, 20, 0.1);
+  color: #fd7e14;
+}
+
+.quick-stat.danger .icon {
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+}
+
+/* Activity timeline */
+.activity-timeline {
+  position: relative;
+  padding-left: 30px;
+}
+
+.activity-timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e9ecef;
+}
+
+.activity-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.activity-item::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0d6efd;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #0d6efd;
+}
+
+.activity-item.completed::before {
+  background: #198754;
+  box-shadow: 0 0 0 2px #198754;
+}
+
+.activity-item.pending::before {
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px #f59e0b;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard-card {
+    margin-bottom: 15px;
+  }
+
+  .raci-dashboard {
+    padding: 15px;
+  }
+}

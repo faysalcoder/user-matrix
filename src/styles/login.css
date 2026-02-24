@@ -1,0 +1,81 @@
+/* login-specific styles to make inputs merged and eye visible */
+/* Make sure bootstrap CSS is loaded globally (e.g., index.html) and bootstrap-icons are available */
+
+.form-signin {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+}
+
+/* wrapper for the two floating inputs so we can control margins/radii */
+.inputs-merged {
+  width: 100%;
+}
+
+/* remove default bottom gap so things visually merge */
+.inputs-merged .form-floating {
+  margin-bottom: 0;
+}
+
+/* default radius for both inputs */
+.inputs-merged .form-control {
+  border-radius: 0.375rem;
+}
+
+/* email (top) - remove bottom radii to merge with password input */
+.inputs-merged .email-floating .form-control {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* password (bottom) - remove top radii so they join */
+.inputs-merged .password-floating .form-control {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* small visual separator so label floats nicely — keep the two controls distinct but touching */
+.inputs-merged .password-floating {
+  margin-top: 0;
+}
+
+/* Add a subtle divider line between the two inputs by using box-shadow on the top of the bottom input */
+.inputs-merged .password-floating .form-control {
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* Eye icon styling and position */
+.password-eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  user-select: none;
+  z-index: 4;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Slight hover/focus states */
+.password-eye:hover,
+.password-eye:focus {
+  color: rgba(0, 0, 0, 0.85);
+  transform: translateY(-50%) scale(1.02);
+  outline: none;
+}
+
+/* When input is disabled make icon less prominent */
+.form-control:disabled + label + .password-eye,
+.form-control:disabled ~ .password-eye {
+  opacity: 0.5;
+}
+
+/* Slight spacing adjustments for the whole form */
+.form-signin .text-center img {
+  max-width: 160px;
+}
